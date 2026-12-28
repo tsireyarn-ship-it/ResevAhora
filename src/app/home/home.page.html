@@ -1,0 +1,38 @@
+<ion-content [fullscreen]="true" class="auth-page">
+  <main class="auth-wrap">
+    <section class="auth-card" [class.register-mode]="isRegister" aria-label="Acceso a ReservaHora">
+      <div class="form-panel">
+        <div class="brand"><img src="assets/logo-reservahora.jpeg" alt="ReservaHora"></div>
+        <p class="eyebrow">{{ isRegister ? 'ÚNETE A RESERVAHORA' : 'BIENVENIDO DE NUEVO' }}</p>
+        <h1>{{ isRegister ? 'Crear cuenta' : 'Inicia sesión' }}</h1>
+        <p class="intro">{{ isRegister ? 'Completa tus datos para continuar como ' + roleLabel + '.' : 'Accede como ' + roleLabel + ' para continuar.' }}</p>
+
+        <form (ngSubmit)="submit()" #authForm="ngForm" class="auth-form">
+          <ng-container *ngIf="isRegister">
+            <label class="photo-picker">
+              <span class="photo-preview"><img *ngIf="photoUrl" [src]="photoUrl" alt="Vista previa de perfil"><ion-icon *ngIf="!photoUrl" name="person-circle"></ion-icon></span>
+              <span>{{ photo ? 'Cambiar imagen' : 'Agregar imagen de perfil *' }}</span>
+              <input type="file" accept="image/*" (change)="onPhoto($event)" required aria-label="Imagen de perfil">
+            </label>
+            <div class="two-cols">
+              <label class="line-field"><span>Nombre completo *</span><input name="name" [(ngModel)]="name" autocomplete="name" required></label>
+              <label class="line-field"><span>Edad *</span><input type="number" name="age" [(ngModel)]="age" min="18" max="120" required></label>
+            </div>
+            <label class="line-field"><span>País / nacionalidad *</span><input name="country" [(ngModel)]="country" autocomplete="country-name" required></label>
+            <label *ngIf="needsId" class="line-field"><span>Cédula (10 dígitos) *</span><input name="nationalId" [(ngModel)]="nationalId" inputmode="numeric" maxlength="10" required></label>
+          </ng-container>
+          <label class="line-field"><span>Correo electrónico *</span><input type="email" name="email" [(ngModel)]="email" autocomplete="email" placeholder="tu@correo.com" required></label>
+          <label class="line-field"><span>Contraseña *</span><input type="password" name="password" [(ngModel)]="password" [attr.autocomplete]="isRegister ? 'new-password' : 'current-password'" minlength="6" required></label>
+          <button class="primary-button" type="submit" [disabled]="busy || authForm.invalid || (isRegister && !photo)">{{ busy ? 'Conectando…' : (isRegister ? 'Crear cuenta' : 'Iniciar sesión') }} <ion-icon name="arrow-forward-outline"></ion-icon></button>
+        </form>
+        <p class="status" [class.error]="isError" aria-live="polite">{{ message }}</p>
+      </div>
+
+      <aside class="welcome-panel">
+        <div class="welcome-copy" *ngIf="!isRegister"><h2>¿Primera vez aquí?</h2><p>Crea tu cuenta y encuentra tu próximo espacio.</p><button type="button" class="switch-button" (click)="chooseMode(true)">Registrarme <ion-icon name="arrow-forward-outline"></ion-icon></button></div>
+        <div class="welcome-copy" *ngIf="isRegister"><h2>¡Qué bueno verte!</h2><p>Ya tienes una cuenta. Vuelve para continuar con tus reservas.</p><button type="button" class="switch-button" (click)="chooseMode(false)"><ion-icon name="arrow-back-outline"></ion-icon> Iniciar sesión</button></div>
+        <button type="button" class="change-account" (click)="changeAccount()">← Cambiar género o rol</button>
+      </aside>
+    </section>
+  </main>
+</ion-content>

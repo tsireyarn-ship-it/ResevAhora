@@ -1,0 +1,21 @@
+<ion-content [fullscreen]="true" class="choose-page"><main class="choose-wrap"><section class="glass-card">
+  <header class="topbar"><div class="brand"><img src="assets/logo-reservahora.jpeg" alt="Logo ReservaHora"></div><button class="back" type="button" (click)="back()" *ngIf="step === 2">← Volver</button></header>
+  <div class="progress"><i [class.on]="step >= 1"></i><i [class.on]="step >= 2"></i></div>
+  <section *ngIf="step === 1" class="step-screen"><p class="eyebrow">PASO 1 DE 2</p><h1>¿Cómo te identificas?</h1><p class="intro">Elige una opción para continuar.</p>
+    <div class="gender-grid">
+      <button class="choice gender-choice" [class.selected]="gender === 'hombre'" type="button" (click)="selectGender('hombre')"><span class="gender-icon male">♂</span><b>Hombre</b></button>
+      <button class="choice gender-choice" [class.selected]="gender === 'mujer'" type="button" (click)="selectGender('mujer')"><span class="gender-icon female">♀</span><b>Mujer</b></button>
+      <button class="choice gender-choice no-gender" [class.selected]="gender === 'no_indicar'" type="button" (click)="selectGender('no_indicar')"><span class="gender-icon neutral">?</span><span><b>Prefiero no decirlo</b><small>Tu elección se mantiene privada</small></span></button>
+    </div>
+    <button class="primary-button continue-button" type="button" [disabled]="!gender" (click)="continueGender()">Continuar <ion-icon name="arrow-forward-outline"></ion-icon></button>
+  </section>
+  <section *ngIf="step === 2" class="step-screen"><p class="eyebrow">PASO 2 DE 2</p><h1>Elige tu rol</h1><p class="intro">Selecciona una opción para continuar.</p>
+    <div class="role-grid">
+      <button class="choice role" [class.selected]="role === 'usuario'" type="button" (click)="selectRole('usuario')"><img class="role-image" src="assets/roles/usuario.png" alt=""><b>Usuario</b></button>
+      <button class="choice role" [class.selected]="role === 'limpieza'" type="button" (click)="selectRole('limpieza')"><img class="role-image" src="assets/roles/limpieza.png" alt=""><b>Limpieza</b></button>
+      <button class="choice role" [class.selected]="role === 'trabajador'" type="button" (click)="selectRole('trabajador')"><img class="role-image" src="assets/roles/trabajador.png" alt=""><b>Trabajador</b></button>
+      <button class="choice role" [class.selected]="role === 'administrador'" type="button" (click)="selectRole('administrador')"><img class="role-image" src="assets/roles/administrador.png" alt=""><b>Administrador</b></button>
+    </div><p class="hint">El rol administrador queda pendiente de aprobación; elegirlo no concede permisos.</p>
+    <div class="step-actions"><button class="secondary-button" type="button" (click)="back()"><ion-icon name="arrow-back-outline"></ion-icon> Atrás</button><button class="primary-button" type="button" [disabled]="!role" (click)="continueRole()">Continuar <ion-icon name="arrow-forward-outline"></ion-icon></button></div>
+  </section>
+</section></main></ion-content>
